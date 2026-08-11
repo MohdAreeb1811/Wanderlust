@@ -1,148 +1,380 @@
-/* Make page take full viewport height so footer can stick to bottom */
+/* =========================================
+   GLOBAL
+   ========================================= */
+
 html,
-body{
+body {
     height: 100%;
 }
 
-body{
+body {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-.show-page{
+.show-page {
     min-height: 70vh;
 }
 
 /* Main content grows and pushes footer down */
-.page-content{
+.page-content {
     flex: 1;
 }
 
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
 .navebar {
-    height:5rem;
+    height: 5rem;
     background-color: white;
 }
 
-.fa-compass{
+.fa-compass {
     color: #fe424d;
     font-size: 2rem;
 }
 
-.nav-link{
+.nav-link {
     color: #222222 !important;
 }
 
-/* ================= FOOTER ================= */
 
-.f-info-links a{
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.f-info-links a {
     text-decoration: none;
-    color:#000000;
+    color: #000000;
 }
 
-.f-info-links a:hover{
+.f-info-links a:hover {
     text-decoration: underline;
 }
 
 .f-info-links,
 .f-info-socials,
-.f-info-brand{
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* FIXED:
-   1. "1.2rems" -> "1.2rem"
-   2. "margin-right: rem" -> "1rem"
-*/
-.f-info-socials i{
+.f-info-socials i {
     font-size: 1.2rem;
     margin-right: 1rem;
 }
 
-/* FIXED:
-   align-content works with wrapped flex items
-*/
-.f-info{
-    display:flex;
-    text-align:center;
-    height:8rem;
-    background-color:#ebebeb;
-    flex-wrap:wrap;
-    justify-content:center;
-    align-content:space-evenly;
+.f-info {
+    display: flex;
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-evenly;
 }
 
-/* ================= CARDS ================= */
 
-/* FIXED:
-   Missing "." before card class
-*/
-.card{
-    border:none !important;
-    margin-bottom:2rem;
+/* =========================================
+   CARDS
+   ========================================= */
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
 }
 
-.card-img-top{
-    border-radius:1rem !important;
-    width:100% !important;
-    object-fit:cover !important;
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
 }
 
-.card-body{
-    padding:0rem;
+.card-body {
+    padding: 0rem;
 }
 
-/* FIXED:
-   This selector targets <p> inside .card-text
-*/
-.card-text p{
-    font-weight:400 !important;
+.card-text p {
+    font-weight: 400 !important;
 }
 
-.listing-link{
-    text-decoration:none;
+.listing-link {
+    text-decoration: none;
 }
 
-/* ================= CARD HOVER EFFECT ================= */
 
-.card-img-overlay{
-    opacity:0;
+/* =========================================
+   CARD HOVER EFFECT
+   ========================================= */
+
+.card-img-overlay {
+    opacity: 0;
 }
 
-.card-img-overlay:hover{
-    opacity:0.2;
-    background-color:white;
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: white;
 }
 
-/* ================= NEW PAGE ================= */
 
-.add-btn{
-    background-color:#fe424d !important;
-    border:none !important;
+/* =========================================
+   NEW PAGE
+   ========================================= */
+
+.add-btn {
+    background-color: #fe424d !important;
+    border: none !important;
 }
 
-/* ================= EDIT PAGE ================= */
 
-.edit-btn{
-    background-color:#fe424d !important;
-    border:none !important;
+/* =========================================
+   EDIT PAGE
+   ========================================= */
+
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
 }
 
-/* ================= SHOW PAGE ================= */
 
-.show-img{
-    height:30vh !important;
+/* =========================================
+   SHOW PAGE
+   ========================================= */
+
+.show-img {
+    height: 30vh !important;
 }
 
-.btns{
-    display:flex;
+.btns {
+    display: flex;
+    margin-bottom: 2rem;
 }
 
-.show-card{
-    padding-left:0;
-    padding-right:0;
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
+/* =========================================
+   MAP
+   ========================================= */
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+
+/* =========================================
+   FILTERS
+   DESKTOP BASE
+   ========================================= */
+
+.filters-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.filter {
+    flex: 0 0 auto;
+    width: auto;
+    text-align: center;
+    opacity: 0.7;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.filter p {
+    font-size: 0.8rem;
+}
+
+.tax-info {
+    display: none;
+}
+
+
+/* Tax toggle */
+
+.tax_toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 2.5rem;
+    padding: 1rem;
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+
+
+
+/* =========================================
+   SEARCH
+   ========================================= */
+
+.btn-search {
+    background-color: #fe424d;
+    color: white;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+}
+
+.btn-search:hover {
+    background-color: #fe424d;
+    color: white;
+}
+
+.btn-search i {
+    display: inline;
+    margin-right: 0.5rem;
+}
+
+.search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   TABLET
+   769px - 992px
+   ========================================= */
+
+@media (max-width: 992px) and (min-width: 769px) {
+
+    #filters {
+        gap: 1.5rem;
+    }
+
+    .tax_toggle {
+        margin-left: 0;
+    }
+}
+
+
+/* =========================================
+   PHONE
+   481px - 768px
+   Horizontal scrolling
+   ========================================= */
+
+@media (max-width: 768px) and (min-width: 481px) {
+
+    .filters-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    #filters {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+        position: relative;
+    }
+
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        flex: 0 0 auto;
+        min-width: 65px;
+    }
+
+    .filter p {
+        font-size: 0.75rem;
+        margin-bottom: 0;
+    }
+
+    .tax_toggle {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+        padding: 0.6rem;
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONE
+   480px and below
+   Horizontal scrolling + compact layout
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .filters-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: 100%;
+    }
+
+    #filters {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 1.2rem;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+        position: relative;
+    }
+
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+  
+
+    .filter {
+        flex: 0 0 auto;
+        min-width: 60px;
+    }
+
+    .filter p {
+        font-size: 0.7rem;
+        margin-bottom: 0;
+    }
+
+    .tax_toggle {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+        width: auto;
+        padding: 0.5rem;
+        font-size: 0.7rem;
+    }
 }
