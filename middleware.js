@@ -1,14 +1,14 @@
 const Listing = require("./models/listing");
 const Review = require("./models/review");
-const ExpressError =require ("./utils/ExpressEroor.js")
-const {listingSchema,reviewSchema} = require("./schema.js");
+const ExpressError = require("./utils/ExpressEroor.js")
+const { listingSchema, reviewSchema } = require("./schema.js");
 
 
-module.exports.isLoggedIn = (req,res,next) => {
-    console.log(req.user);
-     if(!req.isAuthenticated()){ // to check if the person is logged in 
+module.exports.isLoggedIn = (req, res, next) => {
+
+    if (!req.isAuthenticated()) { // to check if the person is logged in 
         req.session.redirectUrl = req.originalUrl;
-        req.flash("error","You need to logged in to create listing");
+        req.flash("error", "You need to logged in to create listing");
         return res.redirect("/login");
     }
     next();
@@ -21,26 +21,26 @@ module.exports.saveRedirectUrl = (req, res, next) => {
     next();
 };
 
-module.exports.isOwner = async (req,res,next) => {
-    let {id} = req.params;
-    let listing= await Listing.findById(id);
-    if(!listing.owner._id.equals(res.locals.currUser._id)){
-        req.flash("error","You are not the owner of this listing");
+module.exports.isOwner = async (req, res, next) => {
+    let { id } = req.params;
+    let listing = await Listing.findById(id);
+    if (!listing.owner._id.equals(res.locals.currUser._id)) {
+        req.flash("error", "You are not the owner of this listing");
         return res.redirect(`/listings/${id}`)
     }
     next();
 }
 
-module.exports.ValidateListing = (req,res,next) =>{
-    let{ error } = listingSchema.validate(req.body);
+module.exports.ValidateListing = (req, res, next) => {
+    let { error } = listingSchema.validate(req.body);
 
-    if( error ){
+    if (error) {
         let errMsg = error.details.map(el => el.message).join(",");
-        throw new ExpressError(400 ,errMsg ); 
+        throw new ExpressError(400, errMsg);
     }
 
     next();
-    
+
 }
 
 module.exports.validateReview = (req, res, next) => {
