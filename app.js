@@ -61,7 +61,8 @@ app.use(methodOverride("_method"));
 const store = MongoStore.create({
     mongoUrl:MONGO_URL,
     crypto : {
-        secret: 'mysupersecret',
+        secret: process.env.MONGO_STORE_SECRET,
+
     },
     touchAfter: 24 * 3600,
 })
@@ -72,7 +73,7 @@ store.on("error",(err) => {
 
 const sessionOption = {
     store:store,
-    secret: "mysupersecret",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized : true,
     cookie:{
